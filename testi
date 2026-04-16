@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Frame Maa, Taivas ja Kursori</title>
+    <!-- Tuodaan A-Frame kirjasto -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <!-- A-Frame skene -->
+    <a-scene>
+        <!-- Taivas -->
+        <a-sky color="#87CEEB"></a-sky>
+
+        <!-- Maa -->
+        <a-plane 
+            position="0 0 0" 
+            rotation="-90 0 0" 
+            width="100" 
+            height="100" 
+            color="#228B22">
+        </a-plane>
+
+        <!-- Interaktiiviset objektit -->
+        
+        <!-- Neliö (Box), joka pyörii hitaasti vaakatasossa klikattaessa -->
+        <a-box id="pyoryva-kuutio" 
+               position="-1 0.5 -3" 
+               rotation="0 45 0" 
+               color="#4CC3D9"
+               animation__mouseenter="property: scale; to: 1.2 1.2 1.2; dur: 200; startEvents: mouseenter"
+               animation__mouseleave="property: scale; to: 1 1 1; dur: 200; startEvents: mouseleave"
+               animation__click="property: rotation; from: 0 45 0; to: 0 405 0; dur: 4000; easing: linear; startEvents: click">
+        </a-box>
+
+        <!-- Pallo (Sphere), joka liikkuu ylös-alas kursorin osuessa -->
+        <a-sphere position="0 1.25 -5" radius="1.25" color="#EF2D5E"
+                  animation__hover="property: position; to: 0 1.75 -5; dur: 1000; dir: alternate; loop: true; startEvents: mouseenter; pauseEvents: mouseleave"
+                  animation__reset="property: position; to: 0 1.25 -5; dur: 300; startEvents: mouseleave"
+                  animation__color="property: material.color; to: #FF0000; dur: 200; startEvents: mouseenter"
+                  animation__colorreset="property: material.color; to: #EF2D5E; dur: 200; startEvents: mouseleave">
+        </a-sphere>
+
+        <!-- Sylinteri, joka pyörii x-akselin ympäri VAIN kursorin ollessa päällä -->
+        <a-cylinder position="1 0.75 -3" radius="0.5" height="1.5" color="#FFC65D"
+                    animation__rotate="property: rotation; to: 360 0 0; dur: 3000; easing: linear; loop: true; startEvents: mouseenter; pauseEvents: mouseleave"
+                    animation__mouseenter_pos="property: position; to: 1 1.25 -3; dur: 200; startEvents: mouseenter"
+                    animation__mouseleave_pos="property: position; to: 1 0.75 -3; dur: 200; startEvents: mouseleave">
+        </a-cylinder>
+
+        <!-- Valaistus -->
+        <a-light type="ambient" color="#BBB"></a-light>
+        <a-light type="directional" color="#FFF" intensity="0.6" position="-1 1 1"></a-light>
+
+        <!-- Kamera ja Kursori -->
+        <a-entity camera look-controls wasd-controls position="0 1.6 0">
+            <a-entity cursor="fuse: true; fuseTimeout: 500"
+                      position="0 0 -1"
+                      geometry="primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
+                      material="color: black; shader: flat"
+                      raycaster="objects: a-box, a-sphere, a-cylinder">
+            </a-entity>
+        </a-entity>
+    </a-scene>
+
+</body>
+</html>
